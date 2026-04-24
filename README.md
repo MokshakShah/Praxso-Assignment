@@ -1,5 +1,5 @@
-# Firebase Studio
+# Olive
 
-This is a NextJS starter in Firebase Studio.
+A modern NextJS starter application.
 
 To get started, take a look at src/app/page.tsx.
