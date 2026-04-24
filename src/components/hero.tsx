@@ -1,57 +1,16 @@
-
 "use client"
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Apple, Star, Shield, Zap } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import gsap from 'gsap';
 
 export function Hero() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-mobile');
-  const heroRef = useRef(null);
-  const textRef = useRef(null);
-  const imageContainerRef = useRef(null);
-  const badgeRef1 = useRef(null);
-  const badgeRef2 = useRef(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Entrance animation for text
-      gsap.from(".hero-animate-text", {
-        y: 40,
-        opacity: 0,
-        stagger: 0.15,
-        duration: 1,
-        ease: "power4.out",
-        delay: 0.2
-      });
-
-      // Entrance animation for image
-      gsap.from(imageContainerRef.current, {
-        scale: 0.8,
-        opacity: 0,
-        duration: 1.2,
-        ease: "elastic.out(1, 0.75)",
-        delay: 0.5
-      });
-
-      // Floating badges reveal
-      gsap.from([badgeRef1.current, badgeRef2.current], {
-        x: (i) => i === 0 ? -100 : 100,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        delay: 1
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
-    <section ref={heroRef} className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
       {/* Dynamic Background Elements */}
       <div className="absolute top-0 right-0 -z-10 w-full h-full opacity-30">
         <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-accent/20 rounded-full blur-[120px]" />
@@ -60,21 +19,21 @@ export function Hero() {
       
       <div className="container mx-auto px-4">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
-          <div ref={textRef} className="flex-1 text-center lg:text-left space-y-8">
-            <div className="hero-animate-text inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary text-sm font-bold">
+          <div className="flex-1 text-center lg:text-left space-y-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 text-primary text-sm font-bold">
               <Star className="w-4 h-4 fill-secondary text-secondary" />
               <span>The world's first safety-first shopping app</span>
             </div>
             
-            <h1 className="hero-animate-text text-6xl lg:text-[5.5rem] font-extrabold text-primary leading-[1] tracking-tight">
+            <h1 className="text-6xl lg:text-[5.5rem] font-extrabold text-primary leading-[1] tracking-tight">
               The Safest <br /> Way to Shop <br /> For Groceries
             </h1>
             
-            <p className="hero-animate-text text-xl lg:text-2xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
+            <p className="text-xl lg:text-2xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed font-medium">
               Join thousands of families using Internship(Olive) to scan, analyze, and discover the healthiest choices for their home.
             </p>
             
-            <div className="hero-animate-text flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-6 pt-4">
               <Button className="rounded-full h-16 px-10 text-xl font-bold bg-primary hover:bg-primary/95 transition-all hover:scale-105 shadow-xl shadow-primary/20 flex items-center gap-3">
                 <Apple className="w-6 h-6 fill-current" />
                 Download for iOS
@@ -104,7 +63,7 @@ export function Hero() {
 
           <div className="flex-1 relative lg:h-[700px] w-full max-w-[500px] mx-auto">
             {/* Floating UI Elements */}
-            <div ref={badgeRef1} className="absolute top-[20%] -left-8 lg:-left-16 z-20 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-2xl animate-float flex items-center gap-3 border border-white/20">
+            <div className="absolute top-[20%] -left-8 lg:-left-16 z-20 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-2xl animate-float flex items-center gap-3 border border-white/20">
               <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
                 <Shield className="w-6 h-6 text-green-600" />
               </div>
@@ -114,7 +73,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div ref={badgeRef2} className="absolute bottom-[30%] -right-4 lg:-right-8 z-20 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-2xl animate-float-delayed flex items-center gap-3 border border-white/20">
+            <div className="absolute bottom-[30%] -right-4 lg:-right-8 z-20 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-2xl animate-float-delayed flex items-center gap-3 border border-white/20">
               <div className="w-10 h-10 rounded-xl bg-secondary/20 flex items-center justify-center">
                 <Zap className="w-6 h-6 text-primary" />
               </div>
@@ -125,7 +84,7 @@ export function Hero() {
             </div>
 
             {/* Phone Mockup */}
-            <div ref={imageContainerRef} className="relative z-10 mx-auto w-full max-w-[340px] aspect-[9/18.5] bg-slate-950 rounded-[3.5rem] p-3 shadow-2xl border-[12px] border-slate-900">
+            <div className="relative z-10 mx-auto w-full max-w-[340px] aspect-[9/18.5] bg-slate-950 rounded-[3.5rem] p-3 shadow-2xl border-[12px] border-slate-900">
               <div className="w-full h-full rounded-[2.8rem] overflow-hidden bg-muted relative">
                 {heroImage && (
                   <Image

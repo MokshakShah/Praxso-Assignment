@@ -1,4 +1,3 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -103,10 +102,4 @@
 
 ::selection {
   @apply bg-secondary text-primary;
-}
-
-/* GSAP utility class for initial hidden state */
-.gsap-reveal {
-  opacity: 0;
-  visibility: hidden;
 }

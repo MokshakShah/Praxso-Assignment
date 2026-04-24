@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Navbar } from "@/components/navbar";
@@ -7,54 +6,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Zap, Heart, ChevronRight, CheckCircle2 } from "lucide-react";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const scanningImage = PlaceHolderImages.find(img => img.id === 'grocery-scanning');
-  const sectionRef1 = useRef(null);
-  const sectionRef2 = useRef(null);
-  const featureRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    // Reveal main sections on scroll
-    gsap.fromTo(sectionRef1.current, 
-      { opacity: 0, y: 50 }, 
-      { 
-        opacity: 1, y: 0, duration: 1, 
-        scrollTrigger: {
-          trigger: sectionRef1.current,
-          start: "top 80%",
-        }
-      }
-    );
-
-    gsap.fromTo(sectionRef2.current, 
-      { opacity: 0, x: -50 }, 
-      { 
-        opacity: 1, x: 0, duration: 1.2, 
-        scrollTrigger: {
-          trigger: sectionRef2.current,
-          start: "top 75%",
-        }
-      }
-    );
-
-    // Staggered features
-    gsap.fromTo(featureRefs.current, 
-      { opacity: 0, y: 30 }, 
-      { 
-        opacity: 1, y: 0, stagger: 0.2, duration: 0.8,
-        scrollTrigger: {
-          trigger: sectionRef1.current,
-          start: "top 70%",
-        }
-      }
-    );
-  }, []);
 
   return (
     <div className="min-h-screen selection:bg-accent selection:text-primary">
@@ -76,7 +30,7 @@ export default function Home() {
         </section>
 
         {/* Value Proposition Grid */}
-        <section ref={sectionRef1} className="py-24 lg:py-40 bg-white gsap-reveal">
+        <section className="py-24 lg:py-40 bg-white">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mb-20">
               <h2 className="text-4xl lg:text-6xl font-black text-primary mb-6 leading-tight">We help you find <br /> what's actually good.</h2>
@@ -106,7 +60,6 @@ export default function Home() {
               ].map((feature, idx) => (
                 <div 
                   key={idx} 
-                  ref={el => { featureRefs.current[idx] = el; }}
                   className="group p-10 rounded-[2.5rem] bg-background border border-primary/5 hover:border-primary/20 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5"
                 >
                   <div className={`w-16 h-16 rounded-2xl ${feature.color} flex items-center justify-center mb-8 transition-transform group-hover:scale-110`}>
@@ -121,7 +74,7 @@ export default function Home() {
         </section>
 
         {/* Feature Detail */}
-        <section ref={sectionRef2} className="py-24 lg:py-40 relative overflow-hidden gsap-reveal">
+        <section className="py-24 lg:py-40 relative overflow-hidden">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row items-center gap-20">
               <div className="flex-1 space-y-10">
