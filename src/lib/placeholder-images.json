@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-mobile",
+      "description": "Mobile phone mockup showcasing a food scanning application",
+      "imageUrl": "https://picsum.photos/seed/olive-hero/800/1200",
+      "imageHint": "mobile phone mockup"
+    },
+    {
+      "id": "grocery-scanning",
+      "description": "Person scanning groceries with a smartphone app",
+      "imageUrl": "https://picsum.photos/seed/scan-groceries/600/400",
+      "imageHint": "grocery scanning"
+    },
+    {
+      "id": "healthy-food",
+      "description": "A variety of fresh green vegetables and fruits",
+      "imageUrl": "https://picsum.photos/seed/healthy-food/1200/800",
+      "imageHint": "fresh vegetables"
+    }
+  ]
 }
