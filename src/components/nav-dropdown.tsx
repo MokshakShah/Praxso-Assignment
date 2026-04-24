@@ -1,3 +1,4 @@
+
 "use client"
 
 import React from 'react';
@@ -18,23 +19,25 @@ interface NavDropdownProps {
 export function NavDropdown({ label, items }: NavDropdownProps) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-1 py-2 text-sm font-medium transition-colors hover:text-primary outline-none group">
+      <DropdownMenuTrigger className="flex items-center gap-1.5 py-2 text-sm font-bold transition-all hover:text-primary outline-none group">
         {label}
-        <ChevronDown className="h-4 w-4 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+        <ChevronDown className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-180 group-data-[state=open]:text-primary" />
       </DropdownMenuTrigger>
       <DropdownMenuContent 
-        className="transparent-dropdown p-2 min-w-[200px]" 
+        className="transparent-dropdown p-3 min-w-[240px]" 
         align="start"
-        sideOffset={10}
+        sideOffset={12}
       >
-        {items.map((item) => (
-          <DropdownMenuItem 
-            key={item} 
-            className="cursor-pointer text-black font-medium hover:bg-black/5 focus:bg-black/5 rounded-md px-4 py-3"
-          >
-            {item}
-          </DropdownMenuItem>
-        ))}
+        <div className="grid gap-1">
+          {items.map((item) => (
+            <DropdownMenuItem 
+              key={item} 
+              className="cursor-pointer text-primary/80 font-bold hover:bg-primary/5 focus:bg-primary/5 rounded-2xl px-5 py-4 transition-colors"
+            >
+              {item}
+            </DropdownMenuItem>
+          ))}
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   );

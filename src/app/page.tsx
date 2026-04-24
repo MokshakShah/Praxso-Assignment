@@ -1,13 +1,60 @@
+
+"use client"
+
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Zap, Heart, Search, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Zap, Heart, ChevronRight, CheckCircle2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Home() {
   const scanningImage = PlaceHolderImages.find(img => img.id === 'grocery-scanning');
-  const healthyFoodImage = PlaceHolderImages.find(img => img.id === 'healthy-food');
+  const sectionRef1 = useRef(null);
+  const sectionRef2 = useRef(null);
+  const featureRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    // Reveal main sections on scroll
+    gsap.fromTo(sectionRef1.current, 
+      { opacity: 0, y: 50 }, 
+      { 
+        opacity: 1, y: 0, duration: 1, 
+        scrollTrigger: {
+          trigger: sectionRef1.current,
+          start: "top 80%",
+        }
+      }
+    );
+
+    gsap.fromTo(sectionRef2.current, 
+      { opacity: 0, x: -50 }, 
+      { 
+        opacity: 1, x: 0, duration: 1.2, 
+        scrollTrigger: {
+          trigger: sectionRef2.current,
+          start: "top 75%",
+        }
+      }
+    );
+
+    // Staggered features
+    gsap.fromTo(featureRefs.current, 
+      { opacity: 0, y: 30 }, 
+      { 
+        opacity: 1, y: 0, stagger: 0.2, duration: 0.8,
+        scrollTrigger: {
+          trigger: sectionRef1.current,
+          start: "top 70%",
+        }
+      }
+    );
+  }, []);
 
   return (
     <div className="min-h-screen selection:bg-accent selection:text-primary">
@@ -17,7 +64,7 @@ export default function Home() {
         <Hero />
 
         {/* Partners Section */}
-        <section className="py-12 border-y border-primary/5 bg-background">
+        <section className="py-12 border-y border-primary/5 bg-background overflow-hidden">
           <div className="container mx-auto px-4">
             <p className="text-center text-xs font-black uppercase tracking-[0.2em] text-muted-foreground mb-10">Works with your favorite retailers</p>
             <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
@@ -29,7 +76,7 @@ export default function Home() {
         </section>
 
         {/* Value Proposition Grid */}
-        <section className="py-24 lg:py-40 bg-white">
+        <section ref={sectionRef1} className="py-24 lg:py-40 bg-white gsap-reveal">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mb-20">
               <h2 className="text-4xl lg:text-6xl font-black text-primary mb-6 leading-tight">We help you find <br /> what's actually good.</h2>
@@ -57,7 +104,11 @@ export default function Home() {
                   color: "bg-green-50 text-green-600"
                 }
               ].map((feature, idx) => (
-                <div key={idx} className="group p-10 rounded-[2.5rem] bg-background border border-primary/5 hover:border-primary/20 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5">
+                <div 
+                  key={idx} 
+                  ref={el => { featureRefs.current[idx] = el; }}
+                  className="group p-10 rounded-[2.5rem] bg-background border border-primary/5 hover:border-primary/20 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5"
+                >
                   <div className={`w-16 h-16 rounded-2xl ${feature.color} flex items-center justify-center mb-8 transition-transform group-hover:scale-110`}>
                     {feature.icon}
                   </div>
@@ -69,8 +120,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Feature Detail: Image + Text Split */}
-        <section className="py-24 lg:py-40 relative overflow-hidden">
+        {/* Feature Detail */}
+        <section ref={sectionRef2} className="py-24 lg:py-40 relative overflow-hidden gsap-reveal">
           <div className="container mx-auto px-4">
             <div className="flex flex-col lg:flex-row items-center gap-20">
               <div className="flex-1 space-y-10">
@@ -98,7 +149,7 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
-                <Button className="h-16 px-10 rounded-full text-lg font-black group">
+                <Button className="h-16 px-10 rounded-full text-lg font-black group bg-primary hover:bg-primary/90">
                   Explore our Database
                   <ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
@@ -129,9 +180,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* High-Impact CTA */}
+        {/* CTA Section */}
         <section className="py-32 lg:py-56 bg-primary relative overflow-hidden">
-          {/* Abstract blobs */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary opacity-10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
           <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-white opacity-5 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2" />
           
@@ -171,13 +221,6 @@ export default function Home() {
               <p className="text-muted-foreground text-lg font-medium leading-relaxed max-w-sm">
                 The world's first safety-first grocery companion. Empowering families to make healthier choices since 2024.
               </p>
-              <div className="flex gap-4">
-                {['Twitter', 'Instagram', 'LinkedIn'].map(social => (
-                  <div key={social} className="w-10 h-10 rounded-full bg-primary/5 flex items-center justify-center text-primary font-bold text-xs cursor-pointer hover:bg-secondary transition-colors">
-                    {social[0]}
-                  </div>
-                ))}
-              </div>
             </div>
             {['Product', 'Resources', 'Legal'].map((title, i) => (
               <div key={i} className="space-y-6">
@@ -194,11 +237,6 @@ export default function Home() {
           </div>
           <div className="mt-24 pt-10 border-t border-primary/5 flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-muted-foreground text-sm font-bold">© {new Date().getFullYear()} Internship(Olive). All rights reserved.</p>
-            <div className="flex gap-8 text-sm font-bold text-muted-foreground">
-              <span className="hover:text-primary cursor-pointer transition-colors">Status</span>
-              <span className="hover:text-primary cursor-pointer transition-colors">System</span>
-              <span className="hover:text-primary cursor-pointer transition-colors">Contact</span>
-            </div>
           </div>
         </div>
       </footer>

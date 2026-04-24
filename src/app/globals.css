@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,7 +9,7 @@
     --foreground: 0 0% 0%;
     --card: 92 15% 95%;
     --card-foreground: 0 0% 0%;
-    --popover: 0 0% 100% / 0; /* Fully transparent as requested */
+    --popover: 0 0% 100% / 0;
     --popover-foreground: 0 0% 0%;
     --primary: 92 53% 24%;
     --primary-foreground: 92 15% 95%;
@@ -44,13 +45,41 @@
   }
 }
 
-/* Custom styles for transparent dropdowns with backdrop blur for legibility */
-[data-radix-popper-content-wrapper] {
-  z-index: 60 !important;
+/* Smooth Dropdown Transitions */
+.transparent-dropdown {
+  @apply backdrop-blur-2xl bg-white/70 border border-white/20 shadow-2xl rounded-[2rem] overflow-hidden;
+  transform-origin: top;
+  transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.transparent-dropdown {
-  @apply backdrop-blur-xl bg-white/20 border border-black/5 shadow-2xl transition-all duration-500 rounded-3xl overflow-hidden;
+.transparent-dropdown[data-state="open"] {
+  animation: dropdownIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transparent-dropdown[data-state="closed"] {
+  animation: dropdownOut 0.2s ease-in;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.98);
+  }
 }
 
 @keyframes float {
@@ -74,4 +103,10 @@
 
 ::selection {
   @apply bg-secondary text-primary;
+}
+
+/* GSAP utility class for initial hidden state */
+.gsap-reveal {
+  opacity: 0;
+  visibility: hidden;
 }
