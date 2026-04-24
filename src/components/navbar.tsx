@@ -29,8 +29,8 @@ export function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-background/80 backdrop-blur-md shadow-sm py-2' : 'bg-transparent py-4'
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      isScrolled ? 'bg-background/80 backdrop-blur-xl shadow-lg shadow-black/5 py-3' : 'bg-transparent py-6'
     }`}>
       <div className="container mx-auto px-4 flex items-center justify-between">
         <Link href="/">
@@ -38,7 +38,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-10">
           {NAV_LINKS.map((link) => (
             link.items ? (
               <NavDropdown key={link.label} label={link.label} items={link.items} />
@@ -46,7 +46,7 @@ export function Navbar() {
               <Link 
                 key={link.label} 
                 href={link.href!} 
-                className="text-sm font-medium transition-colors hover:text-primary"
+                className="text-sm font-bold tracking-tight transition-all hover:text-primary hover:scale-105"
               >
                 {link.label}
               </Link>
@@ -55,11 +55,11 @@ export function Navbar() {
         </div>
 
         {/* Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-4">
-          <Button variant="ghost" className="text-sm font-semibold hover:bg-primary/5">
+        <div className="hidden lg:flex items-center gap-6">
+          <Button variant="ghost" className="text-sm font-black hover:bg-primary/5 px-6">
             Sign in
           </Button>
-          <Button className="rounded-full px-6 py-6 font-semibold bg-primary hover:bg-primary/90">
+          <Button className="rounded-full px-8 py-6 font-black bg-primary hover:bg-primary/95 transition-transform hover:scale-105 shadow-lg shadow-primary/20">
             Get Olive
           </Button>
         </div>
@@ -69,30 +69,29 @@ export function Navbar() {
           className="lg:hidden p-2 text-primary"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <X /> : <Menu />}
+          {isMobileMenuOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border p-4 animate-in fade-in slide-in-from-top-4">
-          <div className="flex flex-col gap-4">
+        <div className="lg:hidden fixed inset-0 top-[72px] bg-background/95 backdrop-blur-xl z-40 p-8 animate-in fade-in slide-in-from-top-10 duration-500 overflow-y-auto">
+          <div className="flex flex-col gap-10">
             {NAV_LINKS.map((link) => (
-              <div key={link.label} className="py-2">
-                <div className="font-semibold text-primary mb-2">{link.label}</div>
+              <div key={link.label} className="space-y-4">
+                <div className="font-black text-2xl text-primary">{link.label}</div>
                 {link.items && (
-                  <div className="pl-4 flex flex-col gap-2">
+                  <div className="grid grid-cols-2 gap-4">
                     {link.items.map(item => (
-                      <div key={item} className="text-sm text-muted-foreground">{item}</div>
+                      <div key={item} className="text-sm font-bold text-muted-foreground bg-primary/5 p-3 rounded-xl">{item}</div>
                     ))}
                   </div>
                 )}
               </div>
             ))}
-            <hr className="border-border" />
-            <div className="flex flex-col gap-2 pt-2">
-              <Button variant="outline" className="w-full">Sign in</Button>
-              <Button className="w-full bg-primary">Get Olive</Button>
+            <div className="flex flex-col gap-4 pt-10">
+              <Button variant="outline" className="w-full h-16 rounded-2xl font-black text-lg border-primary/20">Sign in</Button>
+              <Button className="w-full h-16 rounded-2xl font-black text-lg bg-primary">Get Olive</Button>
             </div>
           </div>
         </div>
